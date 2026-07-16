@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kalkulator</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <div class="var-input">
+                <label for="x-val">Nilai x = </label>
+                <input type="number" id="x-val" placeholder="0">
+            </div>
+            
+            <div class="history" id="history"></div>
+            <div class="current" id="current">0</div>
+        </div>
+
+        <div class="keypad">
+            <button class="btn sci" onclick="pencetSci('sin(')">sin</button>
+            <button class="btn sci" onclick="pencetSci('cos(')">cos</button>
+            <button class="btn sci" onclick="pencetSci('tan(')">tan</button>
+            <button class="btn sci" onclick="pencetSci('log(')">log</button>
+            
+            <button class="btn sci" onclick="pencetAngka('(')">(</button>
+            <button class="btn sci" onclick="pencetAngka(')')">)</button>
+            <button class="btn sci" onclick="pencetAngka('^')">xʸ</button>
+            <button class="btn sci" onclick="pencetSci('√(')">√</button>
+
+            <button class="btn action" onclick="bersihkanLayar()">C</button>
+            <button class="btn action" onclick="hapusSatu()">⌫</button>
+            <button class="btn action" onclick="pencetAngka('%')">%</button>
+            <button class="btn operator" onclick="pencetAngka('/')">÷</button>
+
+            <button class="btn" onclick="pencetAngka('7')">7</button>
+            <button class="btn" onclick="pencetAngka('8')">8</button>
+            <button class="btn" onclick="pencetAngka('9')">9</button>
+            <button class="btn operator" onclick="pencetAngka('×')">×</button>
+
+            <button class="btn" onclick="pencetAngka('4')">4</button>
+            <button class="btn" onclick="pencetAngka('5')">5</button>
+            <button class="btn" onclick="pencetAngka('6')">6</button>
+            <button class="btn operator" onclick="pencetAngka('-')">−</button>
+
+            <button class="btn" onclick="pencetAngka('1')">1</button>
+            <button class="btn" onclick="pencetAngka('2')">2</button>
+            <button class="btn" onclick="pencetAngka('3')">3</button>
+            <button class="btn operator" onclick="pencetAngka('+')">+</button>
+
+            <button class="btn sci" onclick="pencetAngka('x')" style="color: #ffeb3b;">x</button>
+            <button class="btn" onclick="pencetAngka('0')">0</button>
+            <button class="btn" onclick="pencetAngka('.')">.</button>
+            <button class="btn operator" onclick="hitungHasil()">=</button>
+        </div>
+    </div>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(() => console.log('SW Aman bos!'))
+                    .catch(err => console.log('SW Gagal:', err));
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
